@@ -1,3 +1,4 @@
+import { pairedTrayProducts } from './pairedTrayProducts.js';
 import { classicCoupleProducts } from './classicCoupleProducts.js';
 import { portraitTrayProducts } from './portraitTrayProducts.js';
 // Tasarım örnekleri: gerçek ürünler ve fotoğraflar işletme onayıyla değiştirilmeli.
@@ -7,6 +8,7 @@ export const categories = ['Tümü', 'Çok Satanlar', 'Tepsiler', 'Sehpalar', 'S
 // Şimdilik temsili seçki. İşletmenin onayladığı çok satan ürün kimlikleriyle güncelleyin.
 export const bestSellerIds = ['zeytin-tepsi', 'bahar-sehpa', 'limon-sunumluk', 'mavi-caydanlik'];
 export const products = [
+  ...pairedTrayProducts,
   ...classicCoupleProducts,
   ...portraitTrayProducts,
   { id: 'barok-cicekli-4-6-kisilik-tepsi', name: 'Altın Çerçeveli Barok Çiçekli Tepsi', category: 'Tepsiler', subtitle: '4-6 kişilik sunumlar için krem zemin ve altın süslemeler', image: '/images/barok-cicekli-4-6-kisilik-tepsi.png', images: ['/images/barok-cicekli-tepsi-4262.jpg', '/images/barok-cicekli-tepsi-4263.jpg'], imageCaptions: ['Ürün görseli', 'Çiçek deseni ve kabartmalı kenar detayları', 'Aynı modelin gerçek ürün fotoğrafı — koleksiyon görünümü'], imageFit: 'contain', description: 'Krem zemin üzerindeki sarı ve beyaz çiçek buketi, koyu yeşil tonlu merkez ve altın görünümlü barok çerçeveyle tamamlanır. Kabartmalı kenarları ve iki yandaki tutma boşluklarıyla öne çıkan bu model, 4-6 Kişilik Tepsiler koleksiyonunda yer alır.', demo: false },
@@ -19,6 +21,7 @@ export const products = [
 ];
 // Tepsiler kişi sayısına göre ayrılır; diğer kategoriler desenlere göre gruplanır.
 export const productSubcategories = {
+  ...Object.fromEntries(pairedTrayProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   ...Object.fromEntries(classicCoupleProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   ...Object.fromEntries(portraitTrayProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   'barok-cicekli-4-6-kisilik-tepsi': '4-6 Kişilik Tepsiler',

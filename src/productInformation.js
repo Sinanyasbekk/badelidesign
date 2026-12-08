@@ -1,3 +1,4 @@
+import { pairedTrayInformation } from './pairedTrayProducts.js';
 // Malzeme, ölçü ve bakım dahil tüm teknik bilgiler tasarım amaçlı örnektir.
 // İşletmenin doğruladığı bilgilerle ürün kimliği üzerinden güncelleyin.
 import { roseTrayInformation } from './roseTrayProducts.js';
@@ -5,6 +6,7 @@ import { coloredRoseInformation } from './coloredRoseProducts.js';
 import { portraitTrayInformation } from './portraitTrayProducts.js';
 import { classicCoupleInformation } from './classicCoupleProducts.js';
 export const productInformation = {
+  ...pairedTrayInformation,
   ...classicCoupleInformation,
   ...portraitTrayInformation,
   'rokoko-ayakli-lokumluklu-tepsi': {
