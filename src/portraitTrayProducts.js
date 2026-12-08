@@ -7,11 +7,16 @@ const designs = [
   ['cicek-tacli-kadin', 'Çiçek Taçlı Kadın', 'Saçında çiçekler, boynunda mavi taşlı kolyeyle betimlenen mavi elbiseli kadın portresi.', 'Mavi / pembe / şeftali / yeşil'],
 ];
 
+const originalPhotoIds = {
+  'pembe-sapkali-kadin': 9066, 'bahcede-gezinti': 9067, 'bahcede-muzik': 9068,
+  'romantik-bulusma': 9069, 'mavi-elbiseli-sapkali-kadin': 9071, 'cicek-tacli-kadin': 9070,
+};
+
 export const portraitTrayProducts = designs.map(([key, name, scene]) => ({
   id: `portre-${key}-tepsi`, name: `${name} Oval Tepsi`, category: 'Tepsiler',
   subtitle: 'Klasik figürlü desen, beyaz eskitme bordür ve altın tonlu kenarlar',
-  image: `/images/portre-${key}-tepsi.png`, images: ['/images/portre-tepsileri-9064.jpg'],
-  imageCaptions: ['Ürün görseli', 'Altı modelin birlikte yer aldığı gerçek koleksiyon fotoğrafı'],
+  image: `/images/tek-kisilik-orijinal-${originalPhotoIds[key]}.jpg`, images: ['/images/tek-kisilik-orijinal-9064.jpg'],
+  imageCaptions: ['Gerçek ürün fotoğrafı', 'Altı modelin birlikte yer aldığı gerçek koleksiyon fotoğrafı'],
   imageFit: 'contain', demo: false,
   description: `${scene} Krem zemin, beyaz eskitme görünümlü bordür ve altın tonlu kabartmalarla tamamlanan bu model, tek kişilik oval tepsi olarak listelenir. Galeride koleksiyonun toplu gerçek fotoğrafını da inceleyebilirsiniz.`,
 }));

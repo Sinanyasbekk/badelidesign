@@ -1,3 +1,4 @@
+import { portraitTrayProducts } from './portraitTrayProducts.js';
 // Tasarım örnekleri: gerçek ürünler ve fotoğraflar işletme onayıyla değiştirilmeli.
 // Fotoğrafları public/images/ klasörüne ekleyip image alanını güncelleyin.
 export const instagramUrl = 'https://www.instagram.com/badelidesign/';
@@ -5,6 +6,7 @@ export const categories = ['Tümü', 'Çok Satanlar', 'Tepsiler', 'Sehpalar', 'S
 // Şimdilik temsili seçki. İşletmenin onayladığı çok satan ürün kimlikleriyle güncelleyin.
 export const bestSellerIds = ['zeytin-tepsi', 'bahar-sehpa', 'limon-sunumluk', 'mavi-caydanlik'];
 export const products = [
+  ...portraitTrayProducts,
   { id: 'barok-cicekli-4-6-kisilik-tepsi', name: 'Altın Çerçeveli Barok Çiçekli Tepsi', category: 'Tepsiler', subtitle: '4-6 kişilik sunumlar için krem zemin ve altın süslemeler', image: '/images/barok-cicekli-4-6-kisilik-tepsi.png', images: ['/images/barok-cicekli-tepsi-4262.jpg', '/images/barok-cicekli-tepsi-4263.jpg'], imageCaptions: ['Ürün görseli', 'Çiçek deseni ve kabartmalı kenar detayları', 'Aynı modelin gerçek ürün fotoğrafı — koleksiyon görünümü'], imageFit: 'contain', description: 'Krem zemin üzerindeki sarı ve beyaz çiçek buketi, koyu yeşil tonlu merkez ve altın görünümlü barok çerçeveyle tamamlanır. Kabartmalı kenarları ve iki yandaki tutma boşluklarıyla öne çıkan bu model, 4-6 Kişilik Tepsiler koleksiyonunda yer alır.', demo: false },
   { id: 'zeytin-tepsi', name: 'Zeytin Dalı', category: 'Tepsiler', subtitle: 'Doğadan ilham alan bir dokunuş', image: '/images/tray.svg', description: 'Zeytin dallarıyla yorumlanan tepsi tasarımı. Desen ve renk fikrini konuşmak için Instagram üzerinden bize ulaşabilirsiniz.', demo: true },
   { id: 'bahar-sehpa', name: 'Bahar Bahçesi', category: 'Sehpalar', subtitle: 'Yaşam alanlarına çiçekli bir yorum', image: '/images/table.svg', description: 'Çiçek motifleriyle tasarlanmış dekoratif sehpa örneği. Kendi alanınıza uygun renk ve desenleri birlikte değerlendirebiliriz.', demo: true },
@@ -15,6 +17,7 @@ export const products = [
 ];
 // Tepsiler kişi sayısına göre ayrılır; diğer kategoriler desenlere göre gruplanır.
 export const productSubcategories = {
+  ...Object.fromEntries(portraitTrayProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   'barok-cicekli-4-6-kisilik-tepsi': '4-6 Kişilik Tepsiler',
   'zeytin-tepsi': '4-6 Kişilik Tepsiler',
   'bahar-sehpa': 'Çiçek Desenli',
@@ -34,6 +37,7 @@ export function getSubcategories(category) {
     const name = productSubcategories[product.id];
     if (!name) continue;
     const group = groups.get(name) || { name, count: 0, image: product.image };
+    group.image ||= product.image;
     group.count += 1;
     groups.set(name, group);
   }

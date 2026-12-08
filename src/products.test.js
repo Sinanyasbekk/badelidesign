@@ -12,15 +12,21 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 3);
-  assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 0);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 9);
+  assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 6);
   assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
   assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
   assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 3);
+  assert.equal(filterProducts('Tepsiler').length, 9);
   assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
+});
+
+test('Altı özgün tepsi fotoğrafı ayrı ürünlerdir ve ortak koleksiyon fotoğrafı içerir', () => {
+  const trays = filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler');
+  assert.deepEqual(trays.map(p => p.image).sort(), [9066, 9067, 9068, 9069, 9070, 9071].map(id => '/images/tek-kisilik-orijinal-' + id + '.jpg'));
+  for (const tray of trays) assert.deepEqual(tray.images, ['/images/tek-kisilik-orijinal-9064.jpg']);
 });
