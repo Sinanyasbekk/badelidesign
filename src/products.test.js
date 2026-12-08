@@ -12,14 +12,14 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 19);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 21);
   assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 16);
   assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
   assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
   assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 19);
+  assert.equal(filterProducts('Tepsiler').length, 21);
   assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
@@ -43,5 +43,15 @@ test('Dört yeni üründe fotoğraf çiftleri birlikte ve doğru sırada listele
   const matches = filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').filter(p => p.image === '/images/tek-kisilik-orijinal-' + main + '.jpg');
   assert.equal(matches.length, 1);
   assert.deepEqual(matches[0].images, ['/images/tek-kisilik-orijinal-' + gallery + '.jpg']);
+ }
+});
+
+test('İki büyük tepsi fotoğraf çiftleriyle yalnızca 4-6 kişilik kategorisindedir', () => {
+ for (const [main, gallery] of [[8680,8681],[8707,8708]]) {
+  const image = '/images/tepsi-orijinal-' + main + '.jpg';
+  const matches = filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').filter(p => p.image === image);
+  assert.equal(matches.length, 1);
+  assert.deepEqual(matches[0].images, ['/images/tepsi-orijinal-' + gallery + '.jpg']);
+  assert.ok(!filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').some(p => p.image === image));
  }
 });
