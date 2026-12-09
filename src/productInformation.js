@@ -1,3 +1,4 @@
+import { classicSceneTrayInformation } from './classicSceneTrayProducts.js';
 import { decorCollectionInformation } from './decorCollectionProducts.js';
 import { largeTrayInformation } from './largeTrayProducts.js';
 import { pairedTrayInformation } from './pairedTrayProducts.js';
@@ -8,6 +9,7 @@ import { coloredRoseInformation } from './coloredRoseProducts.js';
 import { portraitTrayInformation } from './portraitTrayProducts.js';
 import { classicCoupleInformation } from './classicCoupleProducts.js';
 export const productInformation = {
+  ...classicSceneTrayInformation,
   ...decorCollectionInformation,
   ...largeTrayInformation,
   ...pairedTrayInformation,

@@ -12,14 +12,14 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 24);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 44);
   assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 16);
   assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
   assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
   assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 24);
+  assert.equal(filterProducts('Tepsiler').length, 44);
   assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
@@ -64,7 +64,7 @@ test('Üç büyük tepsinin üçer fotoğrafı istenen sıra ve kategoride liste
   assert.equal(matches.length, 1);
   assert.deepEqual(matches[0].images, gallery.map(id => '/images/tepsi-orijinal-' + id + '.jpg'));
  }
- assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 8);
+ assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 28);
 });
 
 test('Sehpa ve dekoratif objelerin fotoğrafları istenen ürün gruplarında listelenir', () => {
@@ -90,4 +90,12 @@ test('Beş yeni dekoratif obje istenen fotoğraf gruplarıyla listelenir', () =>
   assert.equal(matches[0].category, 'Dekoratif Objeler');
   assert.deepEqual(matches[0].images, gallery.map(id => '/images/urun-orijinal-' + id + '.jpg'));
  }
+});
+
+test('Yirmi yeni fotoğraf ayrı büyük tepsiler olarak listelenir', () => {
+ const expected = [6588,6589,6590,6591,6592,6593,6594,6595,6596,6597,6598,6600,6601,6602,6603,6604,6605,6606,6607,6608];
+ const trays = filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').filter(p => p.id.startsWith('klasik-sahne-'));
+ assert.equal(trays.length, 20);
+ assert.deepEqual(trays.map(p => p.image), expected.map(id => '/images/tepsi-orijinal-' + id + '.jpg'));
+ for (const tray of trays) assert.equal((tray.images || []).length, 0);
 });
