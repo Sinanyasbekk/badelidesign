@@ -82,3 +82,12 @@ test('Sehpa ve dekoratif objelerin fotoğrafları istenen ürün gruplarında li
   assert.deepEqual(matches[0].images, gallery.map(id => '/images/urun-orijinal-' + id + '.jpg'));
  }
 });
+
+test('Beş yeni dekoratif obje istenen fotoğraf gruplarıyla listelenir', () => {
+ for (const [main, ...gallery] of [[8740],[6317,6320],[6130],[6117,6118,6120],[4167,4170,4171,4172]]) {
+  const matches = products.filter(p => p.image === '/images/urun-orijinal-' + main + '.jpg');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].category, 'Dekoratif Objeler');
+  assert.deepEqual(matches[0].images, gallery.map(id => '/images/urun-orijinal-' + id + '.jpg'));
+ }
+});

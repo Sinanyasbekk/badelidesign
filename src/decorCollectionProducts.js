@@ -1,4 +1,9 @@
 const designs = [
+  ['dama-desenli-dekoratif-objeler', 'Dama Desenli Dekoratif Objeler', 'Dekoratif Objeler', 'Dama Desenli', [8740], 'Siyah-krem dama deseni, bordo vurgular ve altın tonlu detaylar', 'Siyah / krem / bordo / altın'],
+  ['klasik-bust-figurleri', 'Klasik Büst Figürleri', 'Dekoratif Objeler', 'Klasik Figürlü', [6317, 6320], 'Klasik erkek ve kadın büstleriyle dekoratif figürler', 'Gri / taş tonları'],
+  ['at-ve-tay-figurlu-heykel', 'At ve Tay Figürlü Dekoratif Heykel', 'Dekoratif Objeler', 'At Figürlü', [6130], 'At ve tay figürleriyle koyu kaideli dekoratif heykel', 'Kahverengi / siyah / bronz tonları'],
+  ['at-basi-dekoratif-figurler', 'At Başı Figürlü Dekoratif Objeler', 'Dekoratif Objeler', 'At Figürlü', [6117, 6118, 6120], 'Kahverengi tonlarında at başı figürleri ve kıvrımlı kaide', 'Kahverengi / siyah'],
+  ['siyah-altin-cizgili-ayakli-vazo', 'Siyah Altın Çizgili Ayaklı Vazo', 'Dekoratif Objeler', 'Çizgi ve Dama Desenli', [4167, 4170, 4171, 4172], 'Siyah-altın çizgili gövde ve dama desenli dekoratif ayak', 'Siyah / krem / altın'],
   ['dama-desenli-kitap-formlu-sehpa', 'Dama Desenli Kitap Formlu Sehpa', 'Sehpalar', 'Dama Desenli', [6827, 6828, 6831], 'Siyah-krem dama yüzey, kitap formunda gövde ve koyu renk ayaklar', 'Siyah / krem / altın / kahverengi'],
   ['bella-sicilia-dekoratif-kutu', 'Bella Sicilia Dekoratif Dolap Tipi Kutu', 'Dekoratif Objeler', 'Narenciye Desenli', [6823, 6824, 6825], 'Narenciye desenli üst yüzey, yeşil-krem çizgiler ve iç bölmeler', 'Yeşil / krem / sarı / turuncu / mavi'],
   ['renkli-motifli-dekoratif-kutu', 'Renkli Motifli Dekoratif Kutu', 'Dekoratif Objeler', 'Renkli Motifler', [6817], 'Kırmızı kenarlar ve çok renkli dekoratif motifler', 'Kırmızı / sarı / mavi / yeşil / krem'],
