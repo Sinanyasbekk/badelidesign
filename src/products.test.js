@@ -12,14 +12,14 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 44);
-  assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 16);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 53);
+  assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 25);
   assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
   assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
   assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 44);
+  assert.equal(filterProducts('Tepsiler').length, 53);
   assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
@@ -98,4 +98,13 @@ test('Yirmi yeni fotoğraf ayrı büyük tepsiler olarak listelenir', () => {
  assert.equal(trays.length, 20);
  assert.deepEqual(trays.map(p => p.image), expected.map(id => '/images/tepsi-orijinal-' + id + '.jpg'));
  for (const tray of trays) assert.equal((tray.images || []).length, 0);
+});
+
+test('Dokuz yeni tek kişilik ürün istenen fotoğraf gruplarıyla listelenir', () => {
+ const groups = [[4264,4265,4266],[4528,4529,4530],[8556,8773],[8592,8596],[8581],[7958],[7949],[7808],[5451]];
+ for (const [main, ...gallery] of groups) {
+  const matches = filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').filter(p => p.image === '/images/tek-kisilik-orijinal-' + main + '.jpg');
+  assert.equal(matches.length, 1);
+  assert.deepEqual(matches[0].images, gallery.map(id => '/images/tek-kisilik-orijinal-' + id + '.jpg'));
+ }
 });
