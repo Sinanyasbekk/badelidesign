@@ -1,3 +1,4 @@
+import { decorCollectionProducts, decorCollectionSubcategories } from './decorCollectionProducts.js';
 import { largeTrayProducts } from './largeTrayProducts.js';
 import { pairedTrayProducts } from './pairedTrayProducts.js';
 import { classicCoupleProducts } from './classicCoupleProducts.js';
@@ -9,6 +10,7 @@ export const categories = ['Tümü', 'Çok Satanlar', 'Tepsiler', 'Sehpalar', 'S
 // Şimdilik temsili seçki. İşletmenin onayladığı çok satan ürün kimlikleriyle güncelleyin.
 export const bestSellerIds = ['zeytin-tepsi', 'bahar-sehpa', 'limon-sunumluk', 'mavi-caydanlik'];
 export const products = [
+  ...decorCollectionProducts,
   ...largeTrayProducts,
   ...pairedTrayProducts,
   ...classicCoupleProducts,
@@ -23,6 +25,7 @@ export const products = [
 ];
 // Tepsiler kişi sayısına göre ayrılır; diğer kategoriler desenlere göre gruplanır.
 export const productSubcategories = {
+  ...decorCollectionSubcategories,
   ...Object.fromEntries(largeTrayProducts.map(product => [product.id, '4-6 Kişilik Tepsiler'])),
   ...Object.fromEntries(pairedTrayProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   ...Object.fromEntries(classicCoupleProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),

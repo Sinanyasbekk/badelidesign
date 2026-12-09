@@ -66,3 +66,19 @@ test('Üç büyük tepsinin üçer fotoğrafı istenen sıra ve kategoride liste
  }
  assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 8);
 });
+
+test('Sehpa ve dekoratif objelerin fotoğrafları istenen ürün gruplarında listelenir', () => {
+ const expected = [
+ ['Sehpalar', [6827,6828,6831]],
+ ['Dekoratif Objeler', [6823,6824,6825]],
+ ['Dekoratif Objeler', [6817]],
+ ['Dekoratif Objeler', [6822]],
+ ['Dekoratif Objeler', [6820,6821]],
+ ];
+ for (const [category, [main, ...gallery]] of expected) {
+  const matches = products.filter(p => p.image === '/images/urun-orijinal-' + main + '.jpg');
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].category, category);
+  assert.deepEqual(matches[0].images, gallery.map(id => '/images/urun-orijinal-' + id + '.jpg'));
+ }
+});

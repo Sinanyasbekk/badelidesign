@@ -1,3 +1,4 @@
+import { decorCollectionInformation } from './decorCollectionProducts.js';
 import { largeTrayInformation } from './largeTrayProducts.js';
 import { pairedTrayInformation } from './pairedTrayProducts.js';
 // Malzeme, ölçü ve bakım dahil tüm teknik bilgiler tasarım amaçlı örnektir.
@@ -7,6 +8,7 @@ import { coloredRoseInformation } from './coloredRoseProducts.js';
 import { portraitTrayInformation } from './portraitTrayProducts.js';
 import { classicCoupleInformation } from './classicCoupleProducts.js';
 export const productInformation = {
+  ...decorCollectionInformation,
   ...largeTrayInformation,
   ...pairedTrayInformation,
   ...classicCoupleInformation,
