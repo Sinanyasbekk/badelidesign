@@ -12,14 +12,14 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 60);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 80);
   assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 32);
   assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
   assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
   assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 60);
+  assert.equal(filterProducts('Tepsiler').length, 80);
   assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
@@ -64,7 +64,7 @@ test('Üç büyük tepsinin üçer fotoğrafı istenen sıra ve kategoride liste
   assert.equal(matches.length, 1);
   assert.deepEqual(matches[0].images, gallery.map(id => '/images/tepsi-orijinal-' + id + '.jpg'));
  }
- assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 28);
+ assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 48);
 });
 
 test('Sehpa ve dekoratif objelerin fotoğrafları istenen ürün gruplarında listelenir', () => {
@@ -116,4 +116,12 @@ test('Yedi yeni tek kişilik ürünün fotoğraf grupları ve sıraları korunur
   assert.equal(matches.length, 1);
   assert.deepEqual(matches[0].images, gallery.map(id => '/images/tek-kisilik-orijinal-' + id + '.jpg'));
  }
+});
+
+test('İkinci yirmi fotoğraf da ayrı büyük tepsiler olarak listelenir', () => {
+ const expected=[4263,5155,5736,5737,6337,6437,6638,6639,7014,7017,7667,7881,7882,7883,7884,8067,8068,8069,8070,8771];
+ const trays=filterProducts('Tepsiler','','4-6 Kişilik Tepsiler').filter(p=>p.id.startsWith('buyuk-tepsi-'));
+ assert.equal(trays.length,20);
+ assert.deepEqual(trays.map(p=>p.image),expected.map(id=>'/images/tepsi-orijinal-'+id+'.jpg'));
+ for(const tray of trays) assert.equal((tray.images||[]).length,0);
 });
