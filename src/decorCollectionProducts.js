@@ -1,4 +1,10 @@
 const designs = [
+  ['vintage-altin-cicek-buketli-oval-tepsi', 'Vintage Altın Çiçek Buketli Oval Tepsi', 'Tepsiler', 'Tek Kişilik Tepsiler', [2255,2256,2257], 'Altın tonlu zemin, çiçek buketi ve krem eskitme bordür', 'Altın / krem / pembe / bordo / yeşil'],
+  ['pastel-bordurlu-gul-buketli-kulplu-tepsi', 'Pastel Bordürlü Gül Buketli Kulplu Tepsi', 'Tepsiler', 'Tek Kişilik Tepsiler', [5461], 'Pastel renkli çerçeve, gül buketi ve süslü kulplar', 'Pastel mavi / pembe / krem / yeşil'],
+  ['renkli-bordurlu-klasik-figurlu-dikdortgen', 'Renkli Bordürlü Klasik Figürlü Dikdörtgen Tepsi', 'Tepsiler', 'Tek Kişilik Tepsiler', [6426], 'Renkli bordür seçenekleri, klasik figürlü merkez ve altın tonlu detaylar', 'Altın / krem / kırmızı / mavi / yeşil / mor'],
+  ['leopar-desenli-dikdortgen-tepsi-takimi', 'Leopar Desenli Dikdörtgen Tepsi ve Lokumluk', 'Tepsiler', 'Tek Kişilik Tepsiler', [6611], 'Leopar desenli yüzey, altın tonlu kenarlar ve uyumlu lokumluk', 'Siyah / kahverengi / altın'],
+  ['leopar-desenli-oval-tepsi-takimi', 'Leopar Desenli Oval Tepsi ve Lokumluk', 'Tepsiler', 'Tek Kişilik Tepsiler', [6613], 'Oval form, leopar deseni ve altın tonlu çerçeve', 'Siyah / kahverengi / altın'],
+  ['gul-suslemeli-altin-ayakli-kase', 'Gül Süslemeli Altın Ayaklı Dekoratif Kâse', 'Dekoratif Objeler', 'Çiçek Süslemeli', [3583,3584,3586], 'Altın tonlu ayaklı form ve pembe-mor kabartmalı gül süslemeleri', 'Altın / pembe / mor / yeşil'],
   ['dama-desenli-dekoratif-objeler', 'Dama Desenli Dekoratif Objeler', 'Dekoratif Objeler', 'Dama Desenli', [8740], 'Siyah-krem dama deseni, bordo vurgular ve altın tonlu detaylar', 'Siyah / krem / bordo / altın'],
   ['klasik-bust-figurleri', 'Klasik Büst Figürleri', 'Dekoratif Objeler', 'Klasik Figürlü', [6317, 6320], 'Klasik erkek ve kadın büstleriyle dekoratif figürler', 'Gri / taş tonları'],
   ['at-ve-tay-figurlu-heykel', 'At ve Tay Figürlü Dekoratif Heykel', 'Dekoratif Objeler', 'At Figürlü', [6130], 'At ve tay figürleriyle koyu kaideli dekoratif heykel', 'Kahverengi / siyah / bronz tonları'],

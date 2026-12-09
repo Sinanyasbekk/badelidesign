@@ -12,14 +12,14 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 80);
-  assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 32);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 85);
+  assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 37);
   assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
   assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
   assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 80);
+  assert.equal(filterProducts('Tepsiler').length, 85);
   assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
@@ -124,4 +124,15 @@ test('İkinci yirmi fotoğraf da ayrı büyük tepsiler olarak listelenir', () =
  assert.equal(trays.length,20);
  assert.deepEqual(trays.map(p=>p.image),expected.map(id=>'/images/tepsi-orijinal-'+id+'.jpg'));
  for(const tray of trays) assert.equal((tray.images||[]).length,0);
+});
+
+test('Beş tepsi ve dekoratif kâse doğru fotoğraf gruplarıyla listelenir', () => {
+ const groups=[['Tepsiler',[2255,2256,2257]],['Tepsiler',[5461]],['Tepsiler',[6426]],['Tepsiler',[6611]],['Tepsiler',[6613]],['Dekoratif Objeler',[3583,3584,3586]]];
+ for(const [category,[main,...gallery]] of groups) {
+  const matches=products.filter(p=>p.image==='/images/urun-orijinal-'+main+'.jpg');
+  assert.equal(matches.length,1);
+  assert.equal(matches[0].category,category);
+  assert.deepEqual(matches[0].images,gallery.map(id=>'/images/urun-orijinal-'+id+'.jpg'));
+  if(category==='Tepsiler') assert.ok(filterProducts('Tepsiler','','Tek Kişilik Tepsiler').includes(matches[0]));
+ }
 });
