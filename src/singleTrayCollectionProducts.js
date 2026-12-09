@@ -1,4 +1,11 @@
 const designs = [
+  ['romantik-cift-lokumluklu-koleksiyon', 'Romantik Çift Desenli Tepsi ve Lokumluk', ['0977','0978','0979','0980'], 'Romantik bahçe sahnesi, krem zemin ve altın tonlu barok kenarlar'],
+  ['nakis-isleyen-kadinlar-koleksiyon', 'Nakış İşleyen Kadınlar Desenli Tepsi ve Lokumluk', ['1153','1155','1156'], 'Klasik kadın figürleri, süslü çerçeve ve uyumlu lokumluk'],
+  ['cicek-buketli-ayakli-lokumluk-koleksiyon', 'Çiçek Buketli Oval Tepsi ve Ayaklı Lokumluk', ['0142'], 'Krem zemin, renkli çiçek buketi ve altın tonlu ayaklı lokumluk'],
+  ['koyu-zemin-sari-cicekli-barok', 'Koyu Zeminli Sarı Çiçekli Barok Tepsi', ['0243','0244'], 'Koyu renkli merkezde sarı çiçekler ve altın tonlu kıvrımlı kenarlar'],
+  ['renkli-bordurlu-gul-lokumluk-koleksiyon', 'Renkli Bordürlü Gül Buketli Tepsi ve Lokumluk', ['0293','0294'], 'Gül buketi, renkli bordür seçenekleri ve uyumlu lokumluk'],
+  ['renkli-hibiskus-lokumluk-koleksiyon', 'Renkli Hibiskus Desenli Tepsi ve Lokumluk', ['0804','0805','0806','0807','0808'], 'Hibiskus çiçekleri, renkli bordürler ve altın tonlu detaylar'],
+  ['sari-cicekli-altin-cerceveli-barok', 'Altın Çerçeveli Sarı Çiçekli Tepsi', ['4261','4262'], 'Sarı çiçek buketi, krem zemin ve altın tonlu barok çerçeve'],
   ['altin-yuvarlak-cicekli-takim', 'Altın Yuvarlak Çiçekli Tepsi ve Lokumluk', [4264,4265,4266], 'Altın tonlu yuvarlak tepsi, çiçekli merkez ve uyumlu lokumluk'],
   ['renkli-bordurlu-altin-gul-takim', 'Renkli Bordürlü Altın Güllü Tepsi Takımı', [4528,4529,4530], 'Altın tonlu zemin, gül buketi ve renkli bordür seçenekleri'],
   ['barok-cicekli-kalp-lokumluklu', 'Barok Çiçekli Tepsi ve Kalp Lokumluk', [8556,8773], 'Krem zemin, renkli çiçekler ve altın tonlu barok kenarlar'],
