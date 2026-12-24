@@ -19,7 +19,7 @@ npm run preview
 
 ## Ürünleri düzenleme
 
-`src/products.js` içinde ürün adı, kategori, açıklama ve görsel yolu düzenlenir. Gerçek görselleri `public/images/` içine ekleyin. Örneğin `/images/yeni-tepsi.webp`. Görsel açıklamaları ve temsili görsel etiketleri `src/main.jsx` içinde bulunur.
+`src/products.js` içinde ürün adı, kategori, açıklama ve görsel yolu düzenlenir. Gerçek görselleri `public/images/` içine ekleyin. Örneğin `/images/yeni-tepsi.webp`. Görsel açıklamaları `src/main.jsx` içinde bulunur.
 
 Alt kategoriler aynı dosyadaki `productSubcategories` eşlemesinde ürün kimliğine göre tanımlanır. Menüdeki resimler ve adetler bu eşlemeden otomatik türetilir. Ana kategori, alt kategori ve arama birlikte filtrelenir. Tepsiler yalnızca Tek Kişilik Tepsiler ve 4-6 Kişilik Tepsiler olarak ayrılır. Altı oval model ve altı yeni lokumluklu takım tek kişilik bölümündedir. Gül buketli altı takım ve ürün bilgileri src/roseTrayProducts.js dosyasında tutulur; her takımın galerisinde ayrı ürün görseli ve ortak kaynak fotoğraf bulunur.
 
@@ -27,7 +27,7 @@ Alt kategoriler aynı dosyadaki `productSubcategories` eşlemesinde ürün kimli
 
 Ek ürün fotoğrafları `src/products.js` içindeki `images` dizisinde tutulur; ana `image` ilk görsel olarak kalır. İsteğe bağlı `imageCaptions` dizisi ana görsel dahil tüm fotoğrafların açıklamalarını sırasıyla içerir. HEIC dosyalarını web için JPEG'e dönüştürmek üzere `node scripts/convert-heic.mjs kaynak.HEIC public/images/hedef.jpg` komutunu kullanabilirsiniz. Bu araç yalnızca hazırlık sırasında çalışır; siteye HEIC veya dönüştürme kütüphanesi yüklenmez.
 
-**Bu sürümdeki ürün adları ve SVG çizimleri temsili tasarım örnekleridir. Instagram içeriği doğrulanamadığından gerçek işletme kataloğu olarak kabul edilmemelidir.** Canlı yayın öncesi işletmenin onayladığı fotoğraf ve ürün bilgileriyle değiştirin; temsili görsel etiketlerini ancak bundan sonra kaldırın. Gıda teması, malzeme, stok, fiyat veya dayanıklılık iddiası eklenmemiştir.
+**Ürün adları ve teknik bilgiler işletme tarafından doğrulanmalıdır.** İşletmenin onayladığı bilgilerle güncelleyin. Gıda teması, malzeme, stok, fiyat veya dayanıklılık iddiası eklenmemiştir.
 
 Renkler ve duyarlı düzen `src/style.css` içinde tanımlıdır. Google Fonts erişilemezse yerel fontlara geçilir. Instagram bağlantısı `src/products.js` içindedir. Telefon veya adres doğrulanmadığı için eklenmemiştir. Analitik, çerez veya form verisi toplanmaz.
 

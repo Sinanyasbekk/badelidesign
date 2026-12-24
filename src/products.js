@@ -19,7 +19,6 @@ export const products = [
   ...pairedTrayProducts,
   ...classicCoupleProducts,
   ...portraitTrayProducts,
-  { id: 'botanik-vazo', name: 'Botanik', category: 'Dekoratif Objeler', subtitle: 'Evinizin bir köşesinde doğanın izi', image: '/images/vase.svg', description: 'Bitkisel motiflerle yorumlanan dekoratif obje tasarımı. Güncel çalışmalarımızı Instagram hesabımızda keşfedebilirsiniz.', demo: true },
 ];
 // Tepsiler kişi sayısına göre ayrılır; diğer kategoriler desenlere göre gruplanır.
 export const productSubcategories = {
@@ -31,7 +30,6 @@ export const productSubcategories = {
   ...Object.fromEntries(pairedTrayProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   ...Object.fromEntries(classicCoupleProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
   ...Object.fromEntries(portraitTrayProducts.map(product => [product.id, 'Tek Kişilik Tepsiler'])),
-  'botanik-vazo': 'Botanik Desenli',
 };
 export function filterProducts(category, query = '', subcategory = '') {
   const term = query.trim().toLocaleLowerCase('tr-TR');

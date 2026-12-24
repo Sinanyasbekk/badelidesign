@@ -70,7 +70,7 @@ export default function CategoryNavigation({ onBrowse, onProduct }) {
           <img src={product.image} alt="" loading="lazy" style={{ objectFit: product.imageFit || 'cover' }} /><span>{product.name}</span><small>{product.category}</small>
         </button>)}</div>
         </div></div>
-        <p className="category-preview-note">Temsili tasarımlar ve işletmenin paylaştığı ürün görselleri birlikte gösterilmektedir.</p>
+        <p className="category-preview-note">Ürün görselleri ve detayları hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p>
       </div>
     </section>}
   </div>;

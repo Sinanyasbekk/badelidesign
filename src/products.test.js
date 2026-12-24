@@ -23,9 +23,9 @@ test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () =
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
 });
 
-test('Kaldırılan altı ürün katalogda ve kategorilerde görünmez', () => {
-  const removedIds = ['barok-cicekli-4-6-kisilik-tepsi', 'zeytin-tepsi', 'bahar-sehpa', 'limon-sunumluk', 'mavi-caydanlik', 'kir-cicegi-tepsi'];
-  assert.equal(products.length, 94);
+test('Kaldırılan yedi ürün katalogda ve kategorilerde görünmez', () => {
+  const removedIds = ['barok-cicekli-4-6-kisilik-tepsi', 'zeytin-tepsi', 'bahar-sehpa', 'limon-sunumluk', 'mavi-caydanlik', 'kir-cicegi-tepsi', 'botanik-vazo'];
+  assert.equal(products.length, 93);
   assert.ok(removedIds.every(id => !products.some(product => product.id === id)));
   assert.ok(categories.every(category => filterProducts(category).length > 0));
 });

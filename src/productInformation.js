@@ -105,11 +105,5 @@ export const productInformation = {
     detail: 'Ürün görseli işletme tarafından paylaşılmıştır. Ölçü, kişiselleştirme seçenekleri ve diğer ürün detaylarını Instagram üzerinden bizimle görüşebilirsiniz.',
     care: 'Ürüne uygun temizlik ve bakım bilgilerini Instagram üzerinden öğrenebilirsiniz.',
   },
-  'botanik-vazo': {
-    material: 'Seramik', size: 'Yükseklik 25 cm · çap 14 cm', pieces: '1 parça', color: 'Krem / yaprak yeşili',
-    title: 'Botanik Yaprak Desenli Dekoratif Vazo',
-    story: 'Yaprakların doğal çizgileriyle yorumlanan bu vazo örneği, raf ve konsol düzenlemelerine botanik bir dokunuş sunar. Krem ve yeşil tonlar, formun sakin görünümünü tamamlar.',
-    detail: 'Örnek ölçüler 25 cm yükseklik ve 14 cm çap olarak yazılmıştır. Motif, vazonun gövdesi boyunca dikey olarak ilerler. Gerçek ürünün su tutma özelliği, malzemesi ve kullanım amacı işletme tarafından doğrulanmalıdır.',
-  },
 };
 
