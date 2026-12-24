@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { categories, products, filterProducts, getSubcategories } from './products.js';
+import { additionalLargeTrayInformation } from './additionalLargeTrayProducts.js';
 test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', () => {
   assert.equal(new Set(products.map(p => p.id)).size, products.length);
   for (const product of products) {
@@ -129,6 +130,18 @@ test('İkinci yirmi fotoğraf da ayrı büyük tepsiler olarak listelenir', () =
  assert.equal(trays.length,20);
  assert.deepEqual(trays.map(p=>p.image),expected.map(id=>'/images/tepsi-orijinal-'+id+'.jpg'));
  for(const tray of trays) assert.equal((tray.images||[]).length,0);
+});
+
+test('Üç seçili büyük tepsinin kişi sayısı 2-4-6 olarak gösterilir', () => {
+  const selectedIds = [6437, 6638, 6639].map(photo => `buyuk-tepsi-${photo}`);
+  for (const id of selectedIds) {
+    const product = products.find(item => item.id === id);
+    assert.ok(product);
+    assert.equal(additionalLargeTrayInformation[id].personCount, '2-4-6 kişilik');
+    assert.match(product.description, /2, 4 ve 6 kişilik/);
+    assert.match(additionalLargeTrayInformation[id].detail, /2, 4 ve 6 kişilik/);
+  }
+  assert.equal(additionalLargeTrayInformation['buyuk-tepsi-7014'].personCount, undefined);
 });
 
 test('Beş tepsi ve dekoratif kâse doğru fotoğraf gruplarıyla listelenir', () => {

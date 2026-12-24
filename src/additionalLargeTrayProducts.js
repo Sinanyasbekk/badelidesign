@@ -21,19 +21,22 @@ const designs = [
   [8771, 'Çiçek Buketli Barok Tepsi Koleksiyonu', 'Krem zemin, renkli çiçek buketleri ve altın tonlu barok kenarlar'],
 ];
 
+const multiSizePhotos = new Set([6437, 6638, 6639]);
+
 export const additionalLargeTrayProducts = designs.map(([photo, name, subtitle]) => ({
   id: `buyuk-tepsi-${photo}`, name, category: 'Tepsiler', subtitle,
   image: `/images/tepsi-orijinal-${photo}.jpg`, imageCaptions: ['Gerçek ürün fotoğrafı'],
   imageFit: 'contain', demo: false,
-  description: `${subtitle}. Bu model 4-6 Kişilik Tepsiler kategorisinde yer alır. Gerçek ürün fotoğrafını inceleyebilir, ölçü ve ürün içeriği hakkında bizimle iletişime geçebilirsiniz.`,
+  description: `${subtitle}. ${multiSizePhotos.has(photo) ? 'Bu modelin 2, 4 ve 6 kişilik seçenekleri bulunur.' : 'Bu model 4-6 Kişilik Tepsiler kategorisinde yer alır.'} Gerçek ürün fotoğrafını inceleyebilir, ölçü ve ürün içeriği hakkında bizimle iletişime geçebilirsiniz.`,
 }));
 
 export const additionalLargeTrayInformation = Object.fromEntries(designs.map(([photo, name, subtitle]) => [
   `buyuk-tepsi-${photo}`, {
     demo: false, pattern: name, material: 'Bilgi için iletişime geçin', size: 'Bilgi için iletişime geçin',
+    ...(multiSizePhotos.has(photo) ? { personCount: '2-4-6 kişilik' } : {}),
     pieces: 'Ürün içeriği için iletişime geçin', color: 'Fotoğraftaki renk seçenekleri için iletişime geçin',
     title: name, story: subtitle,
-    detail: 'Bu model 4-6 kişilik tepsi olarak listelenir. Fotoğraf ürünün gerçek görünümünü ve sunum örneğini gösterir. Kesin ölçü, malzeme ve ürün içeriği için Instagram üzerinden bilgi alabilirsiniz.',
+    detail: `${multiSizePhotos.has(photo) ? 'Bu modelin 2, 4 ve 6 kişilik seçenekleri bulunur.' : 'Bu model 4-6 kişilik tepsi olarak listelenir.'} Fotoğraf ürünün gerçek görünümünü ve sunum örneğini gösterir. Kesin ölçü, malzeme ve ürün içeriği için Instagram üzerinden bilgi alabilirsiniz.`,
     care: 'Ürüne uygun temizlik ve bakım bilgilerini Instagram üzerinden öğrenebilirsiniz.',
   },
 ]));
