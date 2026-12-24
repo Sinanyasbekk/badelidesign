@@ -12,17 +12,22 @@ test('Her ürün benzersiz kimlik, geçerli kategori ve yerel görsel içerir', 
 test('Alt kategoriler yalnızca ana kategorideki ürünleri sayar ve aramayla birleşir', () => {
   const groups = getSubcategories('Tepsiler');
   assert.deepEqual(groups.map(group => group.name).sort(), ['4-6 Kişilik Tepsiler', 'Tek Kişilik Tepsiler']);
-  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 85);
+  assert.equal(groups.reduce((sum, group) => sum + group.count, 0), 82);
   assert.equal(filterProducts('Tepsiler', '', 'Tek Kişilik Tepsiler').length, 37);
-  assert.equal(filterProducts('Tepsiler', 'kır çiçeği', '4-6 Kişilik Tepsiler')[0].id, 'kir-cicegi-tepsi');
-  assert.ok(!filterProducts('Tepsiler', 'zeytin', 'Tek Kişilik Tepsiler').some(product => product.id === 'zeytin-tepsi'));
-  assert.equal(filterProducts('Çok Satanlar', '', '4-6 Kişilik Tepsiler')[0].id, 'zeytin-tepsi');
+  assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 45);
 });
 test('Kategori ve arama birlikte uygulanır; Türkçe harfler desteklenir', () => {
-  assert.equal(filterProducts('Tepsiler').length, 85);
-  assert.equal(filterProducts('Tümü', '  KIR ÇİÇEĞİ ').length, 1);
+  assert.equal(filterProducts('Tepsiler').length, 82);
+  assert.equal(filterProducts('Tümü', '  RENKLİ HİBİSKUS ').length, 1);
   assert.equal(filterProducts('Sehpalar', 'Zeytin').length, 0);
   assert.equal(filterProducts('Tümü', 'bulunmayan').length, 0);
+});
+
+test('Kaldırılan altı ürün katalogda ve kategorilerde görünmez', () => {
+  const removedIds = ['barok-cicekli-4-6-kisilik-tepsi', 'zeytin-tepsi', 'bahar-sehpa', 'limon-sunumluk', 'mavi-caydanlik', 'kir-cicegi-tepsi'];
+  assert.equal(products.length, 94);
+  assert.ok(removedIds.every(id => !products.some(product => product.id === id)));
+  assert.ok(categories.every(category => filterProducts(category).length > 0));
 });
 
 test('Altı özgün tepsi fotoğrafı ayrı ürünlerdir ve ortak koleksiyon fotoğrafı içerir', () => {
@@ -64,7 +69,7 @@ test('Üç büyük tepsinin üçer fotoğrafı istenen sıra ve kategoride liste
   assert.equal(matches.length, 1);
   assert.deepEqual(matches[0].images, gallery.map(id => '/images/tepsi-orijinal-' + id + '.jpg'));
  }
- assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 48);
+ assert.equal(filterProducts('Tepsiler', '', '4-6 Kişilik Tepsiler').length, 45);
 });
 
 test('Sehpa ve dekoratif objelerin fotoğrafları istenen ürün gruplarında listelenir', () => {

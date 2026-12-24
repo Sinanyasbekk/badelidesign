@@ -19,9 +19,9 @@ npm run preview
 
 ## Ürünleri düzenleme
 
-`src/products.js` içinde ürün adı, kategori, açıklama ve görsel yolu düzenlenir. Gerçek görselleri `public/images/` içine ekleyin. Örneğin `/images/zeytin-tepsi.webp`. Görsel açıklamaları ve temsili görsel etiketleri `src/main.jsx` içinde bulunur.
+`src/products.js` içinde ürün adı, kategori, açıklama ve görsel yolu düzenlenir. Gerçek görselleri `public/images/` içine ekleyin. Örneğin `/images/yeni-tepsi.webp`. Görsel açıklamaları ve temsili görsel etiketleri `src/main.jsx` içinde bulunur.
 
-Alt kategoriler aynı dosyadaki `productSubcategories` eşlemesinde ürün kimliğine göre tanımlanır. Örneğin `'zeytin-tepsi': 'Zeytin Desenli'`. Menüdeki resimler ve adetler bu eşlemeden otomatik türetilir. Ana kategori, alt kategori ve arama birlikte filtrelenir. Tepsiler yalnızca Tek Kişilik Tepsiler ve 4-6 Kişilik Tepsiler olarak ayrılır. Altı oval model ve altı yeni lokumluklu takım tek kişilik bölümündedir; iki temsili tepsi 4-6 kişilik bölümündedir. Gül buketli altı takım ve ürün bilgileri src/roseTrayProducts.js dosyasında tutulur; her takımın galerisinde ayrı ürün görseli ve ortak kaynak fotoğraf bulunur.
+Alt kategoriler aynı dosyadaki `productSubcategories` eşlemesinde ürün kimliğine göre tanımlanır. Menüdeki resimler ve adetler bu eşlemeden otomatik türetilir. Ana kategori, alt kategori ve arama birlikte filtrelenir. Tepsiler yalnızca Tek Kişilik Tepsiler ve 4-6 Kişilik Tepsiler olarak ayrılır. Altı oval model ve altı yeni lokumluklu takım tek kişilik bölümündedir. Gül buketli altı takım ve ürün bilgileri src/roseTrayProducts.js dosyasında tutulur; her takımın galerisinde ayrı ürün görseli ve ortak kaynak fotoğraf bulunur.
 
 Ürün detayındaki malzeme, boyut, parça sayısı, renk ve uzun açıklamalar `src/productInformation.js` içinde ürün kimliğine göre düzenlenir. Bu sürümde tüm teknik bilgiler temsili olarak işaretlenmiştir. Gerçek ürün verileri işletme tarafından doğrulandıktan sonra güncellenmelidir.
 

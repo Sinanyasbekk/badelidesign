@@ -33,7 +33,7 @@ export default function HeaderSearch({ onProduct }) {
   return <div className="header-search" onKeyDown={keyboard} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
     <form className="header-search-bar" role="search" onSubmit={event => { event.preventDefault(); if (results.length) choose(results[0]); else setOpen(true); }}>
       <button type="submit" aria-label="Ürün ara"><SearchIcon/></button>
-      <input ref={input} type="search" value={query} onFocus={() => setOpen(true)} onChange={event => { setQuery(event.target.value); setOpen(true); }} placeholder="Ne arıyorsunuz? Tepsi, sehpa, sunumluk…" aria-label="Tüm ürünlerde ara" autoComplete="off"/>
+      <input ref={input} type="search" value={query} onFocus={() => setOpen(true)} onChange={event => { setQuery(event.target.value); setOpen(true); }} placeholder="Ne arıyorsunuz? Tepsi, sehpa, dekoratif obje…" aria-label="Tüm ürünlerde ara" autoComplete="off"/>
     </form>
     {open && <section className="header-search-dropdown" aria-label="Arama sonuçları">
       <div className="header-search-summary"><p className="header-search-count" role="status">{query.trim() ? `${results.length} tasarım bulundu` : 'Tasarımları keşfedin'}</p><button className="category-close" aria-label="Arama sonuçlarını kapat" onClick={() => { input.current.focus(); setOpen(false); }}>×</button></div>
